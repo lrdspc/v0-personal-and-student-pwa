@@ -1,3 +1,8 @@
+--
+-- This script seeds the `exercises` table with a set of default, public exercises.
+-- These exercises are available to all users and can be used to create workouts.
+--
+
 -- Seed default exercises
 insert into public.exercises (name, description, muscle_group, equipment, difficulty, instructions, is_public) values
   ('Bench Press', 'Classic chest exercise for building upper body strength', 'Chest', 'Barbell', 'intermediate', 

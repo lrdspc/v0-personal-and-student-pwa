@@ -11,6 +11,15 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
+/**
+ * The login page for the application.
+ *
+ * This component displays a login form that allows users to sign in with their email
+ * and password. It handles the authentication process with Supabase and displays
+ * loading and error states.
+ *
+ * @returns {JSX.Element} The login page component.
+ */
 export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")

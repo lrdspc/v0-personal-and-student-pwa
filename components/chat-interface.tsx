@@ -31,6 +31,22 @@ interface ChatInterfaceProps {
   userType: "trainer" | "student"
 }
 
+/**
+ * A chat interface component for messaging between users.
+ *
+ * This component provides a complete chat interface, including a message display area,
+ * an input field for sending messages, and user information for the chat partner. It
+ * handles sending messages and refreshing the chat view.
+ *
+ * @param {object} props - The props for the component.
+ * @param {string} props.currentUserId - The ID of the current user.
+ * @param {string} props.partnerId - The ID of the chat partner.
+ * @param {string} props.partnerName - The name of the chat partner.
+ * @param {string | null} props.partnerAvatar - The avatar URL of the chat partner.
+ * @param {Message[]} props.initialMessages - An array of initial messages to display.
+ * @param {"trainer" | "student"} props.userType - The type of the current user.
+ * @returns {JSX.Element} The chat interface component.
+ */
 export function ChatInterface({
   currentUserId,
   partnerId,

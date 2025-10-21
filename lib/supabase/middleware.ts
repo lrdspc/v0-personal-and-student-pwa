@@ -1,6 +1,16 @@
 import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 
+/**
+ * Middleware function to update the user's session and handle authentication.
+ *
+ * This function is responsible for creating a Supabase client on the server, checking for an
+ * authenticated user, and redirecting to the login page if the user is not authenticated and
+ * trying to access a protected route.
+ *
+ * @param {NextRequest} request - The incoming Next.js request object.
+ * @returns {Promise<NextResponse>} A Next.js response object.
+ */
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
     request,

@@ -7,6 +7,15 @@ import { Badge } from "@/components/ui/badge"
 import { Dumbbell, TrendingUp, Calendar, Trophy, Flame, Play } from "lucide-react"
 import Link from "next/link"
 
+/**
+ * The main dashboard page for the student.
+ *
+ * This component displays a summary of the student's progress, including weekly
+ * progress, workout streak, today's workout, upcoming workouts, and recent
+ * achievements.
+ *
+ * @returns {JSX.Element} The student dashboard page.
+ */
 export default function StudentDashboardPage() {
   const weekProgress = 4
   const totalWorkouts = 5

@@ -1,3 +1,9 @@
+--
+-- This script sets up the tables for achievements and messaging, which are key
+-- features for user engagement. It also includes the necessary RLS policies
+-- and inserts some default achievements to get the system started.
+--
+
 -- Create achievements table
 create table if not exists public.achievements (
   id uuid primary key default gen_random_uuid(),

@@ -1,3 +1,9 @@
+--
+-- This script sets up triggers to keep the `public.users` table in sync with the
+-- `auth.users` table from Supabase. It handles both new user creation and updates
+-- to existing users.
+--
+
 -- Enable the pgcrypto extension for UUID generation
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 

@@ -1,3 +1,10 @@
+--
+-- This script creates the tables necessary for tracking user progress,
+-- including workout sessions, exercise logs, body measurements, and progress photos.
+-- RLS policies are also set up to ensure data privacy and appropriate access
+-- for both students and personal trainers.
+--
+
 -- Create workout sessions table (completed workouts)
 create table if not exists public.workout_sessions (
   id uuid primary key default gen_random_uuid(),

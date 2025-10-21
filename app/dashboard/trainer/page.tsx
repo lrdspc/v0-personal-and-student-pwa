@@ -6,6 +6,15 @@ import { Button } from "@/components/ui/button"
 import { Users, Dumbbell, TrendingUp, MessageSquare, Calendar, Plus } from "lucide-react"
 import Link from "next/link"
 
+/**
+ * The main dashboard page for the personal trainer.
+ *
+ * This component displays a summary of the personal trainer's activity, including
+ * key statistics, upcoming evaluations, recent student activity, and quick
+ * action buttons.
+ *
+ * @returns {JSX.Element} The personal trainer dashboard page.
+ */
 export default function TrainerDashboardPage() {
   const stats = [
     { label: "Alunos Ativos", value: "24", icon: Users, color: "text-primary", href: "/dashboard/trainer/students" },

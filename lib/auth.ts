@@ -15,6 +15,15 @@ export interface AppUser {
   avatar?: string
 }
 
+/**
+ * Custom hook for handling user authentication.
+ *
+ * This hook manages the user's authentication state, fetches user data from Supabase,
+ * and provides methods for logging out. It listens for authentication changes and
+ * updates the component state accordingly.
+ *
+ * @returns An object containing the user's authentication status and data.
+ */
 export function useAuth() {
   const [user, setUser] = useState<AppUser | null>(null)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
@@ -77,9 +86,25 @@ export function useAuth() {
   }
 
   return {
+    /**
+     * An object containing the current user's data.
+     * @type {AppUser | null}
+     */
     user,
+    /**
+     * A boolean indicating whether the user is authenticated.
+     * @type {boolean}
+     */
     isAuthenticated,
+    /**
+     * A boolean indicating whether the authentication status is being loaded.
+     * @type {boolean}
+     */
     isLoading,
+    /**
+     * A function to log the user out.
+     * @type {() => Promise<void>}
+     */
     logout,
   }
 }

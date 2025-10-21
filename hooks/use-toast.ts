@@ -139,6 +139,14 @@ function dispatch(action: Action) {
 
 type Toast = Omit<ToasterToast, 'id'>
 
+/**
+ * Creates and displays a toast notification.
+ *
+ * This function creates a new toast notification and adds it to the toast queue.
+ *
+ * @param {Toast} props - The properties of the toast notification.
+ * @returns {{ id: string; dismiss: () => void; update: (props: ToasterToast) => void; }} An object with functions to control the toast.
+ */
 function toast({ ...props }: Toast) {
   const id = genId()
 
@@ -168,6 +176,16 @@ function toast({ ...props }: Toast) {
   }
 }
 
+/**
+ * A custom hook for managing toast notifications.
+ *
+ * This hook provides a way to display and dismiss toast notifications from within a
+ * React component. It uses a reducer to manage the state of the toasts and
+- * provides a `toast` function to create new toasts.
++ * provides a `toast` function to create new toasts.
+ *
+ * @returns {{ toasts: ToasterToast[]; toast: ({ ...props }: Toast) => { id: string; dismiss: () => void; update: (props: ToasterToast) => void; }; dismiss: (toastId?: string) => void; }} An object with the current toasts and functions to control them.
+ */
 function useToast() {
   const [state, setState] = React.useState<State>(memoryState)
 
