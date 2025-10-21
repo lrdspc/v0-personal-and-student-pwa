@@ -9,6 +9,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { ArrowLeft, Play, CheckCircle2, Clock, Dumbbell } from "lucide-react"
+import { useNotifications } from "@/hooks/use-notifications"
+import { offlineSyncService } from "@/lib/offline-sync"
+import { useToast } from "@/hooks/use-toast"
 import Link from "next/link"
 import { exerciseDatabase } from "@/lib/exercises"
 
@@ -27,6 +30,8 @@ interface WorkoutExerciseState {
 export default function WorkoutDetailPage() {
   const [isStarted, setIsStarted] = useState(false)
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0)
+  const { notifyWorkoutCompleted, notifyAchievementUnlocked } = useNotifications()
+  const { toast } = useToast()
 
   const workout = {
     id: "1",
@@ -272,7 +277,37 @@ export default function WorkoutDetailPage() {
               Anterior
             </Button>
             {currentExerciseIndex === workout.exercises.length - 1 ? (
-              <Button className="flex-1 bg-accent hover:bg-accent/90">
+              <Button 
+                className="flex-1 bg-accent hover:bg-accent/90"
+                onClick={async () => {
+                  // Save workout completion
+                  await offlineSyncService.saveWorkoutOffline({
+                    workoutId: workout.id,
+                    completedAt: new Date().toISOString(),
+                    exercises: exerciseStates,
+                  })
+                  
+                  // Show success message
+                  toast({
+                    title: "🎉 Treino Concluído!",
+                    description: "Parabéns! Você completou o treino com sucesso.",
+                  })
+                  
+                  // Send notification
+                  await notifyWorkoutCompleted(workout.name)
+                  
+                  // Check for achievements
+                  const totalWorkouts = 10 // Mock - get from backend
+                  if (totalWorkouts === 10) {
+                    await notifyAchievementUnlocked("10 Treinos Completados")
+                  }
+                  
+                  // Redirect after 2 seconds
+                  setTimeout(() => {
+                    window.location.href = "/dashboard/student/workouts"
+                  }, 2000)
+                }}
+              >
                 <CheckCircle2 className="h-4 w-4 mr-2" />
                 Finalizar Treino
               </Button>

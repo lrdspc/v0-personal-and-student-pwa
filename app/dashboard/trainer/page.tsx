@@ -4,6 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Users, Dumbbell, TrendingUp, MessageSquare, Calendar, Plus } from "lucide-react"
+import { MotivationalMessages } from "@/components/motivational-messages"
+import { WorkoutRealtimeAdjust } from "@/components/workout-realtime-adjust"
 import Link from "next/link"
 
 /**
@@ -82,8 +84,8 @@ export default function TrainerDashboardPage() {
         ))}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="border-border/50 bg-card/50 backdrop-blur-sm lg:col-span-2">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
@@ -159,6 +161,11 @@ export default function TrainerDashboardPage() {
             ))}
           </CardContent>
         </Card>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <MotivationalMessages />
+        <WorkoutRealtimeAdjust workoutId="1" studentId="1" />
       </div>
 
       <Card className="border-border/50 bg-gradient-to-br from-primary/10 to-transparent backdrop-blur-sm">

@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
 import { Camera, Calendar, Weight, Ruler, Target } from "lucide-react"
 import { ProgressCharts } from "@/components/charts/progress-charts"
+import { ProgressPhotoComparison } from "@/components/progress-photo-comparison"
 import { createClient } from "@/lib/supabase/server"
 import { redirect } from "next/navigation"
 
@@ -242,32 +243,7 @@ export default async function StudentProgressPage() {
         </TabsContent>
 
         <TabsContent value="photos" className="space-y-6">
-          <Card className="border-border/50">
-            <CardHeader>
-              <CardTitle>Fotos de Progresso</CardTitle>
-              <CardDescription>Compare sua evolução visual ao longo do tempo</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {progressPhotos.length > 0 ? (
-                <div className="grid gap-6 md:grid-cols-3">
-                  {progressPhotos.map((photo, index) => (
-                    <div key={index} className="space-y-2">
-                      <div className="relative aspect-[2/3] rounded-lg overflow-hidden border-2 border-border/50">
-                        <img
-                          src={photo.image || "/placeholder.svg"}
-                          alt={photo.date}
-                          className="object-cover w-full h-full"
-                        />
-                      </div>
-                      <p className="text-sm font-semibold text-center">{photo.date}</p>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-center text-muted-foreground py-8">Nenhuma foto de progresso ainda</p>
-              )}
-            </CardContent>
-          </Card>
+          <ProgressPhotoComparison />
         </TabsContent>
       </Tabs>
     </div>

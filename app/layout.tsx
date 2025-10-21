@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Toaster } from "@/components/ui/toaster"
+import { SyncStatus } from "@/components/sync-status"
+import { NotificationPrompt } from "@/components/notification-prompt"
 import "./globals.css"
 
 const inter = Inter({
@@ -51,6 +53,8 @@ export default function RootLayout({
       <body className={`${inter.variable} font-sans antialiased`}>
         {children}
         <Toaster />
+        <SyncStatus />
+        <NotificationPrompt />
         <Analytics />
       </body>
     </html>
