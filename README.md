@@ -16,10 +16,16 @@ Uma PWA completa para personal trainers e alunos de academia, com design moderno
 
 ## 📚 Documentação Completa
 
-- **[FEATURES.md](./FEATURES.md)** - Lista completa de funcionalidades implementadas
-- **[QUICK_START.md](./QUICK_START.md)** - Guia rápido de uso da plataforma
-- **[COMPONENT_EXAMPLES.md](./COMPONENT_EXAMPLES.md)** - Exemplos de código dos componentes
-- **[IMPLEMENTATION_SUMMARY.md](./IMPLEMENTATION_SUMMARY.md)** - Resumo executivo da implementação
+### Funcionalidades
+- **[FEATURES.md](./FEATURES.md)** - Lista completa de funcionalidades
+- **[QUICK_START.md](./QUICK_START.md)** - Guia rápido de uso
+- **[COMPONENT_EXAMPLES.md](./COMPONENT_EXAMPLES.md)** - Exemplos de código
+- **[IMPLEMENTATION_SUMMARY.md](./IMPLEMENTATION_SUMMARY.md)** - Resumo executivo
+
+### Desenvolvimento
+- **[OPTIMIZATION.md](./OPTIMIZATION.md)** - Otimizações implementadas
+- **[BEST_PRACTICES.md](./BEST_PRACTICES.md)** - Boas práticas de código
+- **[CONTRIBUTING.md](./CONTRIBUTING.md)** - Guia de contribuição
 
 ## 🚀 Features / Funcionalidades
 

@@ -9,13 +9,15 @@ interface SyncQueueItem {
   retries: number
 }
 
+import { SYNC_CONFIG } from './constants'
+
 export class OfflineSyncService {
   private static instance: OfflineSyncService
   private syncQueue: SyncQueueItem[] = []
   private isOnline: boolean = true
   private isSyncing: boolean = false
-  private readonly STORAGE_KEY = "offline_sync_queue"
-  private readonly MAX_RETRIES = 3
+  private readonly STORAGE_KEY = SYNC_CONFIG.queueStorageKey
+  private readonly MAX_RETRIES = SYNC_CONFIG.maxRetries
 
   private constructor() {
     if (typeof window !== "undefined") {
