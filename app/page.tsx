@@ -4,6 +4,14 @@ import { Button } from "@/components/ui/button"
 import { Dumbbell, Zap, TrendingUp, Users } from "lucide-react"
 import Link from "next/link"
 
+/**
+ * The home page of the application.
+ *
+ * This component displays the landing page with a hero section, a features grid,
+ * and call-to-action buttons for logging in or creating an account.
+ *
+ * @returns {JSX.Element} The home page component.
+ */
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950">

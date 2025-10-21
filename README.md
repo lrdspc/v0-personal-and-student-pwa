@@ -1,108 +1,151 @@
 # Personal & Aluno - Fitness Training Platform
 
+A complete PWA for personal trainers and gym students, with a modern design, immersive experience, and advanced features for workout management and progress tracking.
+
 Uma PWA completa para personal trainers e alunos de academia, com design moderno, experiência imersiva e funcionalidades avançadas de gestão de treinos e acompanhamento de evolução.
 
-## 🚀 Funcionalidades
+## 🚀 Features / Funcionalidades
 
-### Para Personal Trainers
-- **Dashboard Interativo**: Estatísticas de progresso, alertas e status dos alunos
-- **Gestão de Alunos**: Cadastro completo com dados físicos, metas e evolução
-- **Criação de Treinos**: Interface visual para montar treinos personalizados
-- **Biblioteca de Exercícios**: Base completa com vídeos e instruções detalhadas
-- **Chat Direto**: Comunicação instantânea com os alunos
-- **Relatórios**: Visão completa da evolução de cada aluno
+### For Personal Trainers / Para Personal Trainers
+- **Interactive Dashboard**: Progress statistics, alerts, and student status. / **Dashboard Interativo**: Estatísticas de progresso, alertas e status dos alunos.
+- **Student Management**: Complete registration with physical data, goals, and evolution. / **Gestão de Alunos**: Cadastro completo com dados físicos, metas e evolução.
+- **Workout Creation**: Visual interface to build personalized workouts. / **Criação de Treinos**: Interface visual para montar treinos personalizados.
+- **Exercise Library**: Complete database with videos and detailed instructions. / **Biblioteca de Exercícios**: Base completa com vídeos e instruções detalhadas.
+- **Direct Chat**: Instant communication with students. / **Chat Direto**: Comunicação instantânea com os alunos.
+- **Reports**: Complete overview of each student's evolution. / **Relatórios**: Visão completa da evolução de cada aluno.
 
-### Para Alunos
-- **Treinos do Dia**: Visualização clara dos treinos programados
-- **Modo Treino Guiado**: Execução passo a passo com vídeos e instruções
-- **Histórico e Evolução**: Gráficos, medidas e fotos de progresso
-- **Sistema de Conquistas**: Gamificação com badges e metas
-- **Chat com Personal**: Canal direto para feedback e dúvidas
-- **Modo Offline**: Acesso aos treinos mesmo sem internet
+### For Students / Para Alunos
+- **Today's Workouts**: Clear view of scheduled workouts. / **Treinos do Dia**: Visualização clara dos treinos programados.
+- **Guided Workout Mode**: Step-by-step execution with videos and instructions. / **Modo Treino Guiado**: Execução passo a passo com vídeos e instruções.
+- **History and Evolution**: Graphs, measurements, and progress photos. / **Histórico e Evolução**: Gráficos, medidas e fotos de progresso.
+- **Achievement System**: Gamification with badges and goals. / **Sistema de Conquistas**: Gamificação com badges e metas.
+- **Chat with Personal Trainer**: Direct channel for feedback and questions. / **Chat com Personal**: Canal direto para feedback e dúvidas.
+- **Offline Mode**: Access to workouts even without internet. / **Modo Offline**: Acesso aos treinos mesmo sem internet.
 
-## 🛠️ Tecnologias
+## 🛠️ Tech Stack / Tecnologias
 
-- **Next.js 15** - Framework React com App Router
-- **TypeScript** - Tipagem estática
-- **Tailwind CSS v4** - Estilização moderna
-- **Supabase** - Backend, autenticação e banco de dados
-- **shadcn/ui** - Componentes de UI
-- **Recharts** - Gráficos e visualizações
-- **PWA** - Progressive Web App com suporte offline
+- **Next.js 15** - React framework with App Router.
+- **TypeScript** - Static typing.
+- **Tailwind CSS v4** - Modern styling.
+- **Supabase** - Backend, authentication, and database.
+- **shadcn/ui** - UI components.
+- **Recharts** - Charts and visualizations.
+- **PWA** - Progressive Web App with offline support.
 
-## 📦 Instalação
+## 📦 Getting Started / Instalação
 
-1. Clone o repositório
-2. Instale as dependências:
-\`\`\`bash
-npm install
-# ou
-pnpm install
-\`\`\`
+Follow these steps to set up the project locally.
 
-3. Configure as variáveis de ambiente (já configuradas no projeto v0)
+Siga estes passos para configurar o projeto localmente.
 
-4. Execute os scripts SQL na ordem:
-\`\`\`bash
-# Os scripts estão em /scripts
-001_create_users_and_profiles.sql
-002_create_exercises_and_workouts.sql
-003_create_progress_tracking.sql
-004_create_achievements_and_messages.sql
-005_seed_exercises.sql
-\`\`\`
+1.  **Clone the repository / Clone o repositório:**
+    ```bash
+    git clone https://github.com/your-username/personal-aluno-platform.git
+    cd personal-aluno-platform
+    ```
 
-5. Inicie o servidor de desenvolvimento:
-\`\`\`bash
-npm run dev
-# ou
-pnpm dev
-\`\`\`
+2.  **Install dependencies / Instale as dependências:**
+    The project uses `pnpm` as the package manager.
+    O projeto usa `pnpm` como gerenciador de pacotes.
+    ```bash
+    pnpm install
+    ```
+
+3.  **Set up environment variables / Configure as variáveis de ambiente:**
+    Create a `.env.local` file in the root of the project and add your Supabase credentials.
+    Crie um arquivo `.env.local` na raiz do projeto e adicione suas credenciais do Supabase.
+    ```bash
+    NEXT_PUBLIC_SUPABASE_URL=YOUR_SUPABASE_URL
+    NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+    ```
+
+4.  **Set up the database / Configure o banco de dados:**
+    Run the SQL scripts located in the `/scripts` directory in your Supabase SQL editor in the following order:
+    Execute os scripts SQL localizados no diretório `/scripts` no seu editor SQL do Supabase na seguinte ordem:
+    ```
+    001_create_users_and_profiles.sql
+    002_create_exercises_and_workouts.sql
+    003_create_progress_tracking.sql
+    004_create_achievements_and_messages.sql
+    005_seed_exercises.sql
+    006_create_auth_triggers.sql
+    ```
+
+5.  **Run the development server / Inicie o servidor de desenvolvimento:**
+    ```bash
+    pnpm dev
+    ```
+    The application will be available at `http://localhost:3000`.
+    A aplicação estará disponível em `http://localhost:3000`.
+
+## 📂 Project Structure / Estrutura do Projeto
+
+-   `app/`: Contains all the routes, pages, and layouts. / Contém todas as rotas, páginas e layouts.
+-   `components/`: Shared React components. / Componentes React compartilhados.
+-   `lib/`: Core logic, Supabase clients, and utility functions. / Lógica principal, clientes Supabase e funções utilitárias.
+-   `hooks/`: Custom React hooks. / Hooks React customizados.
+-   `scripts/`: SQL database schemas and seeding. / Esquemas de banco de dados SQL e seeding.
+-   `public/`: Static assets. / Arquivos estáticos.
+-   `styles/`: Global styles. / Estilos globais.
+
+## ✅ Testing / Testes
+
+The project uses Jest and React Testing Library for testing. To run the tests, use the following command:
+O projeto usa Jest e React Testing Library para testes. Para rodar os testes, use o seguinte comando:
+```bash
+pnpm test
+```
 
 ## 🎨 Design
 
+The app uses a dark theme with vibrant neon colors (cyan, blue, and purple), modern and bold typography, and smooth animations to create an energetic and motivating experience.
+
 O app utiliza um tema escuro com cores vibrantes neon (cyan, azul e roxo), tipografia moderna e bold, e animações suaves para criar uma experiência energética e motivadora.
 
-### Paleta de Cores
-- **Primary**: Cyan (#22d3ee) - Energia e foco
-- **Secondary**: Blue (#3b82f6) - Confiança e estabilidade
-- **Accent**: Purple (#a855f7) - Motivação e conquista
-- **Background**: Dark (#0a0b14) - Contraste e legibilidade
+### Color Palette / Paleta de Cores
+- **Primary**: Cyan (#22d3ee) - Energy and focus / Energia e foco
+- **Secondary**: Blue (#3b82f6) - Trust and stability / Confiança e estabilidade
+- **Accent**: Purple (#a855f7) - Motivation and achievement / Motivação e conquista
+- **Background**: Dark (#0a0b14) - Contrast and readability / Contraste e legibilidade
 
 ## 📱 PWA Features
 
-- Instalável em dispositivos móveis e desktop
-- Funciona offline com cache inteligente
-- Notificações push para lembretes e mensagens
-- Atalhos rápidos para funcionalidades principais
-- Otimizado para performance
+- Installable on mobile and desktop devices. / Instalável em dispositivos móveis e desktop.
+- Works offline with smart caching. / Funciona offline com cache inteligente.
+- Push notifications for reminders and messages. / Notificações push para lembretes e mensagens.
+- Quick shortcuts for main features. / Atalhos rápidos para funcionalidades principais.
+- Optimized for performance. / Otimizado para performance.
 
-## 🔐 Autenticação
+## 🔐 Authentication / Autenticação
 
+The system uses Supabase Auth with:
 O sistema usa Supabase Auth com:
-- Login por email e senha
-- Perfis separados para Personal Trainers e Alunos
-- Row Level Security (RLS) para proteção de dados
-- Middleware para proteção de rotas
+- Email and password login. / Login por email e senha.
+- Separate profiles for Personal Trainers and Students. / Perfis separados para Personal Trainers e Alunos.
+- Row Level Security (RLS) for data protection. / Row Level Security (RLS) para proteção de dados.
+- Middleware for route protection. / Middleware para proteção de rotas.
 
-## 📊 Banco de Dados
+## 📊 Database / Banco de Dados
 
+Complete structure with:
 Estrutura completa com:
-- Perfis de usuários (trainers e alunos)
-- Biblioteca de exercícios
-- Treinos e atribuições
-- Sessões de treino e logs
-- Medidas corporais e fotos de progresso
-- Sistema de conquistas
-- Mensagens e chat
+- User profiles (trainers and students). / Perfis de usuários (trainers e alunos).
+- Exercise library. / Biblioteca de exercícios.
+- Workouts and assignments. / Treinos e atribuições.
+- Workout sessions and logs. / Sessões de treino e logs.
+- Body measurements and progress photos. / Medidas corporais e fotos de progresso.
+- Achievement system. / Sistema de conquistas.
+- Messages and chat. / Mensagens e chat.
 
 ## 🚀 Deploy
 
+The project is ready for deployment on Vercel:
 O projeto está pronto para deploy na Vercel:
-1. Conecte seu repositório GitHub
-2. Configure as variáveis de ambiente do Supabase
-3. Deploy automático
+1. Connect your GitHub repository. / Conecte seu repositório GitHub.
+2. Configure Supabase environment variables. / Configure as variáveis de ambiente do Supabase.
+3. Automatic deploy. / Deploy automático.
 
-## 📄 Licença
+## 📄 License / Licença
 
-Este projeto foi criado com v0.app
+This project was created with v0.app.
+Este projeto foi criado com v0.app.

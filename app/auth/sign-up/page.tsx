@@ -12,6 +12,15 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
+/**
+ * The sign-up page for the application.
+ *
+ * This component displays a sign-up form that allows new users to create an account
+ * as a student or a personal trainer. It handles the sign-up process with Supabase
+ * and displays loading and error states.
+ *
+ * @returns {JSX.Element} The sign-up page component.
+ */
 export default function SignUpPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")

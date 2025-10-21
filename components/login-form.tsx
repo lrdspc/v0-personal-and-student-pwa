@@ -16,6 +16,16 @@ interface LoginFormProps {
   userType: UserType
 }
 
+/**
+ * A login form component for both personal trainers and students.
+ *
+ * This component displays a login form with email and password fields. It handles the
+ * authentication process, displays loading and error states, and redirects the user to
+ * the dashboard upon successful login.
+ *
+ * @param {LoginFormProps} props - The props for the component.
+ * @returns {JSX.Element} The login form component.
+ */
 export function LoginForm({ userType }: LoginFormProps) {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")

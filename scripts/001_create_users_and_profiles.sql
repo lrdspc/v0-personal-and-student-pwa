@@ -1,3 +1,9 @@
+--
+-- This script sets up the initial tables for users and their profiles,
+-- along with the necessary row-level security (RLS) policies and a trigger
+-- to handle new user creation from the Supabase `auth.users` table.
+--
+
 -- Create users table extension for app-specific data
 create table if not exists public.users (
   id uuid primary key references auth.users(id) on delete cascade,

@@ -7,6 +7,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { LogOut, Users, Dumbbell, TrendingUp, MessageSquare, Calendar } from "lucide-react"
 import { useRouter } from "next/navigation"
 
+/**
+ * A dashboard component for the personal trainer user.
+ *
+ * This component displays the personal trainer's dashboard, including their profile information,
+ * key statistics, upcoming appointments, and quick action buttons. It also provides a logout button.
+ *
+ * @returns {JSX.Element} The personal trainer dashboard component.
+ */
 export function PersonalDashboard() {
   const { user, logout } = useAuth()
   const router = useRouter()

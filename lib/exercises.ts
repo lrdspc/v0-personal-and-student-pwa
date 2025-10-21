@@ -1,3 +1,18 @@
+/**
+ * Represents a single exercise in the database.
+ *
+ * @interface Exercise
+ * @property {string} id - The unique identifier for the exercise.
+ * @property {string} name - The name of the exercise.
+ * @property {"peito" | "costas" | "pernas" | "ombros" | "bracos" | "abdomen" | "cardio"} category - The category of the exercise.
+ * @property {string[]} equipment - The equipment required for the exercise.
+ * @property {"iniciante" | "intermediario" | "avancado"} difficulty - The difficulty level of the exercise.
+ * @property {string[]} muscleGroups - The primary muscle groups targeted by the exercise.
+ * @property {string} description - A brief description of the exercise.
+ * @property {string[]} instructions - Step-by-step instructions for performing the exercise.
+ * @property {string} [videoUrl] - An optional URL to a video demonstrating the exercise.
+ * @property {string} [imageUrl] - An optional URL to an image of the exercise.
+ */
 export interface Exercise {
   id: string
   name: string
@@ -11,6 +26,11 @@ export interface Exercise {
   imageUrl?: string
 }
 
+/**
+ * A comprehensive database of exercises.
+ *
+ * @type {Exercise[]}
+ */
 export const exerciseDatabase: Exercise[] = [
   // Peito
   {
@@ -248,6 +268,17 @@ export const exerciseDatabase: Exercise[] = [
   },
 ]
 
+/**
+ * Represents a single exercise within a workout plan.
+ *
+ * @interface WorkoutExercise
+ * @property {string} exerciseId - The ID of the exercise.
+ * @property {number} sets - The number of sets to be performed.
+ * @property {string} reps - The number of repetitions per set.
+ * @property {string} rest - The rest time between sets.
+ * @property {string} [notes] - Optional notes for the exercise.
+ * @property {number} order - The order of the exercise in the workout.
+ */
 export interface WorkoutExercise {
   exerciseId: string
   sets: number
@@ -257,6 +288,20 @@ export interface WorkoutExercise {
   order: number
 }
 
+/**
+ * Represents a complete workout plan.
+ *
+ * @interface Workout
+ * @property {string} id - The unique identifier for the workout.
+ * @property {string} name - The name of the workout.
+ * @property {string} description - A brief description of the workout.
+ * @property {string} category - The category of the workout.
+ * @property {WorkoutExercise[]} exercises - An array of exercises included in the workout.
+ * @property {string} duration - The estimated duration of the workout.
+ * @property {"iniciante" | "intermediario" | "avancado"} difficulty - The difficulty level of the workout.
+ * @property {string} createdAt - The date the workout was created.
+ * @property {string[]} assignedTo - An array of user IDs to whom the workout is assigned.
+ */
 export interface Workout {
   id: string
   name: string

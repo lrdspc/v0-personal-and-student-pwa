@@ -32,6 +32,16 @@ const navigation = [
   { name: "Configurações", href: "/dashboard/student/settings", icon: Settings },
 ]
 
+/**
+ * The layout for the student dashboard.
+ *
+ * This component provides the sidebar navigation and main content area for the student
+ * dashboard. It also handles authentication, ensuring that only authenticated students
+ * can access the dashboard.
+ *
+ * @param {{ children: React.ReactNode }} props - The props for the component.
+ * @returns {JSX.Element} The student dashboard layout.
+ */
 export default function StudentLayout({ children }: { children: React.ReactNode }) {
   const { user, isAuthenticated, logout } = useAuth()
   const router = useRouter()

@@ -1,3 +1,9 @@
+--
+-- This script creates the tables for exercises and workouts, which are central
+-- to the application's functionality. It also sets up the necessary RLS policies
+-- to ensure that users can only access and manage their own data.
+--
+
 -- Create exercises table
 create table if not exists public.exercises (
   id uuid primary key default gen_random_uuid(),

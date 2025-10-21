@@ -25,6 +25,16 @@ export const metadata: Metadata = {
   },
 }
 
+/**
+ * The root layout for the application.
+ *
+ * This component sets up the basic HTML structure, including the `html` and `body` tags,
+ * and applies the primary font. It also includes the `Toaster` for displaying notifications
+ * and the `Analytics` component for tracking.
+ *
+ * @param {{ children: React.ReactNode }} props - The props for the component.
+ * @returns {JSX.Element} The root layout component.
+ */
 export default function RootLayout({
   children,
 }: Readonly<{

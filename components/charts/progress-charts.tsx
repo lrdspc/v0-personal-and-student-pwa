@@ -3,6 +3,17 @@
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from "recharts"
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 
+/**
+ * A component that displays progress charts for weight and workout data.
+ *
+ * This component renders a line chart for weight progression and a bar chart for workout
+ * frequency. It uses the `recharts` library tocreate the charts.
+ *
+ * @param {object} props - The props for the component.
+ * @param {any[]} props.weightData - An array of data points for the weight chart.
+ * @param {any[]} props.workoutData - An array of data points for the workout chart.
+ * @returns {JSX.Element} The progress charts component.
+ */
 export function ProgressCharts({ weightData, workoutData }: { weightData: any[]; workoutData: any[] }) {
   return (
     <>

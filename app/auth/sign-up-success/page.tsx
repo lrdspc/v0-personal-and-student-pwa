@@ -2,6 +2,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
+/**
+ * The sign-up success page.
+ *
+ * This component is displayed after a user successfully signs up for an account.
+ * It informs the user to check their email for a confirmation link.
+ *
+ * @returns {JSX.Element} The sign-up success page component.
+ */
 export default function SignUpSuccessPage() {
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 p-6">

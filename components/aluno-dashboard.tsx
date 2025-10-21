@@ -8,6 +8,15 @@ import { Progress } from "@/components/ui/progress"
 import { LogOut, Dumbbell, TrendingUp, Calendar, Trophy, Flame } from "lucide-react"
 import { useRouter } from "next/navigation"
 
+/**
+ * A dashboard component for the student user.
+ *
+ * This component displays the student's dashboard, including their profile information,
+ * weekly progress, today's workout, and various stats like workout streak, evolution,
+ * and achievements. It also provides a logout button.
+ *
+ * @returns {JSX.Element} The student dashboard component.
+ */
 export function AlunoDashboard() {
   const { user, logout } = useAuth()
   const router = useRouter()
