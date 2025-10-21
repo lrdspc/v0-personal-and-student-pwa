@@ -56,7 +56,7 @@ export function useAuth() {
         setUser({
           id: userData.id,
           name: userData.full_name || authUser.email?.split("@")[0] || "User",
-          email: userData.email,
+          email: authUser.email!,
           type: userData.user_type as UserType,
           avatar: userData.avatar_url,
         })
