@@ -243,8 +243,9 @@ export default function WorkoutBuilderPage() {
 
                             <div className="grid grid-cols-3 gap-3">
                               <div className="space-y-1">
-                                <Label className="text-xs">Séries</Label>
+                                <Label htmlFor={`sets-${index}`} className="text-xs">Séries</Label>
                                 <Input
+                                  id={`sets-${index}`}
                                   type="number"
                                   value={workoutEx.sets}
                                   onChange={(e) => updateExercise(index, "sets", Number.parseInt(e.target.value))}
@@ -252,8 +253,9 @@ export default function WorkoutBuilderPage() {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <Label className="text-xs">Repetições</Label>
+                                <Label htmlFor={`reps-${index}`} className="text-xs">Repetições</Label>
                                 <Input
+                                  id={`reps-${index}`}
                                   value={workoutEx.reps}
                                   onChange={(e) => updateExercise(index, "reps", e.target.value)}
                                   placeholder="10-12"
@@ -261,8 +263,9 @@ export default function WorkoutBuilderPage() {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <Label className="text-xs">Descanso</Label>
+                                <Label htmlFor={`rest-${index}`} className="text-xs">Descanso</Label>
                                 <Input
+                                  id={`rest-${index}`}
                                   value={workoutEx.rest}
                                   onChange={(e) => updateExercise(index, "rest", e.target.value)}
                                   placeholder="60s"
