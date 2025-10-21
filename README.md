@@ -13,6 +13,7 @@ Uma PWA completa para personal trainers e alunos de academia, com design moderno
 - 📱 **Sincronização Offline** - Funciona sem internet e sincroniza automaticamente
 - ✅ **Modo Treino Interativo** - Marque séries, registre carga e repetições
 - 🎨 **UX Aprimorada** - Animações suaves e design energético
+- 🚀 **PWA 2025 Completo** - Todas as práticas modernas implementadas
 
 ## 📚 Documentação Completa
 
@@ -26,6 +27,7 @@ Uma PWA completa para personal trainers e alunos de academia, com design moderno
 - **[OPTIMIZATION.md](./OPTIMIZATION.md)** - Otimizações implementadas
 - **[BEST_PRACTICES.md](./BEST_PRACTICES.md)** - Boas práticas de código
 - **[CONTRIBUTING.md](./CONTRIBUTING.md)** - Guia de contribuição
+- **[PWA_SETUP.md](./PWA_SETUP.md)** - Configuração completa PWA 2025
 
 ## 🚀 Features / Funcionalidades
 
@@ -133,7 +135,7 @@ O app utiliza um tema escuro com cores vibrantes neon (cyan, azul e roxo), tipog
 - **Accent**: Purple (#a855f7) - Motivation and achievement / Motivação e conquista
 - **Background**: Dark (#0a0b14) - Contrast and readability / Contraste e legibilidade
 
-## 📱 PWA Features
+## 📱 PWA Features (2025 Standards)
 
 - ✅ Installable on mobile and desktop devices / Instalável em dispositivos móveis e desktop
 - ✅ Works offline with smart caching / Funciona offline com cache inteligente
@@ -142,6 +144,15 @@ O app utiliza um tema escuro com cores vibrantes neon (cyan, azul e roxo), tipog
 - ✅ Optimized for performance / Otimizado para performance
 - ✅ **Automatic offline sync** / **Sincronização offline automática**
 - ✅ **Visual sync status indicator** / **Indicador visual de status de sincronização**
+- ✅ **Modern manifest with display_override** / **Manifest moderno com display_override**
+- ✅ **Share target for progress photos** / **Share target para fotos de progresso**
+- ✅ **Protocol handlers (web+fitness://)** / **Protocol handlers (web+fitness://)**
+- ✅ **Launch handler for app navigation** / **Launch handler para navegação do app**
+- ✅ **Security headers (HSTS, CSP)** / **Headers de segurança (HSTS, CSP)**
+- ✅ **Web Vitals monitoring** / **Monitoramento de Web Vitals**
+- ✅ **Background sync support** / **Suporte a background sync**
+- ✅ **Install prompt component** / **Componente de prompt de instalação**
+- ✅ **TWA and Universal Links ready** / **Pronto para TWA e Universal Links**
 
 ## 🔐 Authentication / Autenticação
 

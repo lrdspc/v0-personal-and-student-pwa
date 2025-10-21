@@ -9,7 +9,9 @@
     "start": "next start",
     "test": "jest",
     "analyze": "ANALYZE=true next build",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "pwa:validate": "npx pwa-asset-generator --help",
+    "lighthouse": "npx lighthouse http://localhost:3000 --view"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

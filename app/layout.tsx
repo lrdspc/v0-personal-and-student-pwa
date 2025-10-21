@@ -5,6 +5,8 @@ import { Analytics } from "@vercel/analytics/next"
 import { Toaster } from "@/components/ui/toaster"
 import { SyncStatus } from "@/components/sync-status"
 import { NotificationPrompt } from "@/components/notification-prompt"
+import { ServiceWorkerRegister } from "./sw-register"
+import { PWAInstallPrompt } from "@/components/pwa-install-prompt"
 import "./globals.css"
 
 const inter = Inter({
@@ -14,23 +16,75 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: "Personal & Aluno - Fitness Training Platform",
-  description: "Complete PWA for personal trainers and students",
-  generator: "v0.app",
-  manifest: "/manifest.json",
+  title: {
+    default: "Personal & Aluno - Fitness Training Platform",
+    template: "%s | Personal & Aluno",
+  },
+  description: "Plataforma completa para personal trainers e alunos com treinos personalizados, evolução em tempo real e comunicação direta",
+  applicationName: "Personal & Aluno",
+  generator: "Next.js",
+  manifest: "/manifest.webmanifest",
+  keywords: ["fitness", "treino", "personal trainer", "academia", "workout", "saúde"],
+  authors: [{ name: "Personal & Aluno" }],
+  creator: "Personal & Aluno",
+  publisher: "Personal & Aluno",
+  formatDetection: {
+    telephone: false,
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "Personal & Aluno",
+    startupImage: [
+      {
+        url: "/icon-512.jpg",
+        media: "(device-width: 768px) and (device-height: 1024px)",
+      },
+    ],
+  },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "https://personal-aluno.app",
+    siteName: "Personal & Aluno",
+    title: "Personal & Aluno - Fitness Training Platform",
+    description: "Plataforma completa para personal trainers e alunos",
+    images: [
+      {
+        url: "/icon-512.jpg",
+        width: 512,
+        height: 512,
+        alt: "Personal & Aluno",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Personal & Aluno",
+    description: "Plataforma completa para personal trainers e alunos",
+    images: ["/icon-512.jpg"],
+  },
+  icons: {
+    icon: [
+      { url: "/icon-192.jpg", sizes: "192x192", type: "image/jpeg" },
+      { url: "/icon-512.jpg", sizes: "512x512", type: "image/jpeg" },
+    ],
+    apple: [
+      { url: "/icon-192.jpg", sizes: "192x192", type: "image/jpeg" },
+    ],
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b14",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#22d3ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0b14" },
+  ],
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  maximumScale: 5,
+  userScalable: true,
+  viewportFit: "cover",
 }
 
 /**
@@ -50,11 +104,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="Personal & Aluno" />
+      </head>
       <body className={`${inter.variable} font-sans antialiased`}>
+        <ServiceWorkerRegister />
         {children}
         <Toaster />
         <SyncStatus />
         <NotificationPrompt />
+        <PWAInstallPrompt />
         <Analytics />
       </body>
     </html>
