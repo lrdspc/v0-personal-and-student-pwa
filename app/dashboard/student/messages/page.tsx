@@ -66,8 +66,8 @@ export default async function StudentMessagesPage() {
     <ChatInterface
       currentUserId={user.id}
       partnerId={trainerId}
-      partnerName={studentProfile.trainer.full_name || "Personal Trainer"}
-      partnerAvatar={studentProfile.trainer.avatar_url}
+      partnerName={(studentProfile.trainer as any)?.full_name || "Personal Trainer"}
+      partnerAvatar={(studentProfile.trainer as any)?.avatar_url}
       initialMessages={messages}
       userType="student"
     />

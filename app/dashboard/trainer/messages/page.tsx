@@ -50,8 +50,8 @@ export default async function MessagesPage() {
       return {
         id: student.id,
         student: {
-          name: student.users.full_name || "Sem nome",
-          avatar: student.users.avatar_url,
+          name: (student.users as any)?.full_name || "Sem nome",
+          avatar: (student.users as any)?.avatar_url,
         },
         lastMessage: lastMessage?.content || "Sem mensagens",
         timestamp: lastMessage

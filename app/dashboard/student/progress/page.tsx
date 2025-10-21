@@ -243,7 +243,7 @@ export default async function StudentProgressPage() {
         </TabsContent>
 
         <TabsContent value="photos" className="space-y-6">
-          <ProgressPhotoComparison />
+          <ProgressPhotoComparison photos={photos?.map(p => ({ id: p.id, url: p.photo_url, date: new Date(p.taken_at).toLocaleDateString('pt-BR') })) || []} />
         </TabsContent>
       </Tabs>
     </div>

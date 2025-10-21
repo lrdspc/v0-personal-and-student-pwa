@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 
 export function ServiceWorkerRegister() {
   useEffect(() => {
-    if ('serviceWorker' in navigator) {
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
       navigator.serviceWorker
         .register('/sw.js', { scope: '/' })
         .then((registration) => {
@@ -23,7 +23,7 @@ export function ServiceWorkerRegister() {
           })
         })
         .catch((error) => {
-          console.error('SW registration failed:', error)
+          console.warn('SW registration failed:', error)
         })
 
       let refreshing = false

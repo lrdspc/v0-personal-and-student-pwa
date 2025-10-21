@@ -5,7 +5,7 @@ import type { User } from "@supabase/supabase-js"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
-export type UserType = "personal" | "student"
+export type UserType = "personal" | "student" | "aluno"
 
 export interface AppUser {
   id: string
