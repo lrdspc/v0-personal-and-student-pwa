@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Toaster } from "@/components/ui/toaster"
@@ -16,13 +16,19 @@ export const metadata: Metadata = {
   description: "Complete PWA for personal trainers and students",
   generator: "v0.app",
   manifest: "/manifest.json",
-  themeColor: "#0a0b14",
-  viewport: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "Personal & Aluno",
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#0a0b14",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 }
 
 /**
