@@ -1,33 +1,11 @@
-"use client"
-
-import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { Send, Search, MessageSquare } from "lucide-react"
+import { Search, MessageSquare } from "lucide-react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { createClient } from "@/lib/supabase/server"
 import { redirect } from "next/navigation"
-
-interface Conversation {
-  id: string
-  student: {
-    name: string
-    avatar: string
-  }
-  lastMessage: string
-  timestamp: string
-  unread: number
-}
-
-interface Message {
-  id: string
-  sender: "trainer" | "student"
-  content: string
-  timestamp: string
-}
 
 export default async function MessagesPage() {
   const supabase = await createClient()
@@ -87,10 +65,6 @@ export default async function MessagesPage() {
     }),
   )
 
-  const [searchQuery, setSearchQuery] = useState("")
-  const [selectedConversation, setSelectedConversation] = useState<string | null>(null)
-  const [messageInput, setMessageInput] = useState("")
-
   return (
     <div className="space-y-6">
       <div>
@@ -104,12 +78,7 @@ export default async function MessagesPage() {
             <CardTitle>Conversas</CardTitle>
             <div className="relative mt-2">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Buscar alunos..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
-              />
+              <Input placeholder="Buscar alunos..." className="pl-10" />
             </div>
           </CardHeader>
           <CardContent className="p-0">
@@ -153,56 +122,11 @@ export default async function MessagesPage() {
         </Card>
 
         <Card className="border-border/50 bg-card/50 backdrop-blur-sm lg:col-span-2">
-          {selectedConversation ? (
-            <>
-              <CardHeader className="border-b border-border/50">
-                <div className="flex items-center gap-3">
-                  <Avatar className="h-10 w-10 border-2 border-primary/20">
-                    <AvatarImage
-                      src={
-                        conversationsWithMessages.find((c) => c.id === selectedConversation)?.student.avatar ||
-                        "/placeholder.svg" ||
-                        "/placeholder.svg"
-                      }
-                    />
-                    <AvatarFallback className="bg-primary/10 text-primary font-bold">
-                      {conversationsWithMessages.find((c) => c.id === selectedConversation)?.student.name.charAt(0)}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <CardTitle className="text-lg">
-                      {conversationsWithMessages.find((c) => c.id === selectedConversation)?.student.name}
-                    </CardTitle>
-                    <CardDescription className="text-xs">Online</CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="p-0">
-                <ScrollArea className="h-[calc(100vh-30rem)] p-4">
-                  <div className="space-y-4">{/* Placeholder for messages */}</div>
-                </ScrollArea>
-                <div className="border-t border-border/50 p-4">
-                  <div className="flex gap-2">
-                    <Input
-                      placeholder="Digite sua mensagem..."
-                      value={messageInput}
-                      onChange={(e) => setMessageInput(e.target.value)}
-                      onKeyDown={(e) => e.key === "Enter" && console.log("Send message")}
-                    />
-                    <Button onClick={() => console.log("Send message")} className="bg-primary hover:bg-primary/90">
-                      <Send className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </>
-          ) : (
-            <CardContent className="flex flex-col items-center justify-center h-full">
-              <MessageSquare className="h-12 w-12 text-muted-foreground mb-4" />
-              <p className="text-lg font-semibold mb-2">Selecione uma conversa</p>
-              <p className="text-sm text-muted-foreground">Escolha um aluno para começar a conversar</p>
-            </CardContent>
-          )}
+          <CardContent className="flex flex-col items-center justify-center h-full">
+            <MessageSquare className="h-12 w-12 text-muted-foreground mb-4" />
+            <p className="text-lg font-semibold mb-2">Selecione uma conversa</p>
+            <p className="text-sm text-muted-foreground">Escolha um aluno para começar a conversar</p>
+          </CardContent>
         </Card>
       </div>
     </div>

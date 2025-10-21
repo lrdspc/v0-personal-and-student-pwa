@@ -1,6 +1,3 @@
-"use client"
-
-import { useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { createClient } from "@/lib/supabase/server"
 import { redirect } from "next/navigation"
@@ -12,25 +9,6 @@ export default async function StudentMessagesPage() {
   const {
     data: { user },
   } = await supabase.auth.getUser()
-
-  const [newMessage, setNewMessage] = useState("")
-
-  const handleSendMessage = async () => {
-    if (newMessage.trim()) {
-      const { error } = await supabase.from("messages").insert([
-        {
-          sender_id: user.id,
-          recipient_id: user.id,
-          content: newMessage,
-          created_at: new Date().toISOString(),
-        },
-      ])
-
-      if (!error) {
-        setNewMessage("")
-      }
-    }
-  }
 
   if (!user) {
     redirect("/auth/login")
@@ -92,7 +70,6 @@ export default async function StudentMessagesPage() {
       partnerAvatar={studentProfile.trainer.avatar_url}
       initialMessages={messages}
       userType="student"
-      onSendMessage={handleSendMessage}
     />
   )
 }
