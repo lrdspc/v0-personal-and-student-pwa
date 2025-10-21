@@ -1,305 +1,214 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { useRouter } from "next/navigation"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Badge } from "@/components/ui/badge"
-import { Plus, Trash2, GripVertical, Save, Search } from "lucide-react"
-import { exerciseDatabase, type WorkoutExercise } from "@/lib/exercises"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { ArrowLeft, Plus, Save } from "lucide-react"
+import Link from "next/link"
+import { ExerciseSelector } from "@/components/workout-builder/exercise-selector"
+import { ExerciseListBuilder } from "@/components/workout-builder/exercise-list-builder"
+import { createWorkout } from "@/lib/actions/workouts"
+import { useToast } from "@/hooks/use-toast"
+
+interface WorkoutExercise {
+  exercise_id: string
+  exercise_name: string
+  order_index: number
+  sets?: number
+  reps?: string
+  rest_seconds?: number
+  notes?: string
+}
 
 export default function WorkoutBuilderPage() {
-  const [workoutName, setWorkoutName] = useState("")
-  const [workoutDescription, setWorkoutDescription] = useState("")
-  const [workoutCategory, setWorkoutCategory] = useState("")
-  const [selectedExercises, setSelectedExercises] = useState<WorkoutExercise[]>([])
-  const [searchQuery, setSearchQuery] = useState("")
-  const [isAddExerciseOpen, setIsAddExerciseOpen] = useState(false)
+  const router = useRouter()
+  const { toast } = useToast()
+  const [loading, setLoading] = useState(false)
+  
+  const [workoutData, setWorkoutData] = useState({
+    name: "",
+    description: "",
+    workout_type: "hipertrofia",
+    difficulty: "intermediario",
+    estimated_duration_minutes: 60,
+  })
+  
+  const [exercises, setExercises] = useState<WorkoutExercise[]>([])
 
-  const filteredExercises = exerciseDatabase.filter((exercise) =>
-    exercise.name.toLowerCase().includes(searchQuery.toLowerCase()),
-  )
-
-  const addExercise = (exerciseId: string) => {
-    const newExercise: WorkoutExercise = {
-      exerciseId,
+  const handleAddExercise = (exercise: any) => {
+    setExercises([...exercises, {
+      exercise_id: exercise.id,
+      exercise_name: exercise.name,
+      order_index: exercises.length,
       sets: 3,
       reps: "10-12",
-      rest: "60s",
-      order: selectedExercises.length,
+      rest_seconds: 60,
+      notes: ""
+    }])
+  }
+
+  const handleUpdateExercise = (index: number, updates: Partial<WorkoutExercise>) => {
+    const updated = [...exercises]
+    updated[index] = { ...updated[index], ...updates }
+    setExercises(updated)
+  }
+
+  const handleRemoveExercise = (index: number) => {
+    setExercises(exercises.filter((_, i) => i !== index))
+  }
+
+  const handleSave = async () => {
+    if (!workoutData.name || exercises.length === 0) {
+      toast({
+        title: "Erro",
+        description: "Preencha o nome e adicione pelo menos um exercício",
+        variant: "destructive"
+      })
+      return
     }
-    setSelectedExercises([...selectedExercises, newExercise])
-    setIsAddExerciseOpen(false)
-    setSearchQuery("")
-  }
 
-  const removeExercise = (index: number) => {
-    const updatedExercises = selectedExercises
-      .filter((_, i) => i !== index)
-      .map((exercise, i) => ({ ...exercise, order: i }))
-    setSelectedExercises(updatedExercises)
-  }
-
-  const updateExercise = (index: number, field: keyof WorkoutExercise, value: string | number) => {
-    const updated = [...selectedExercises]
-    updated[index] = { ...updated[index], [field]: value }
-    setSelectedExercises(updated)
-  }
-
-  const getExerciseDetails = (exerciseId: string) => {
-    return exerciseDatabase.find((ex) => ex.id === exerciseId)
+    setLoading(true)
+    try {
+      await createWorkout({
+        ...workoutData,
+        exercises: exercises.map(({ exercise_id, order_index, sets, reps, rest_seconds, notes }) => ({
+          exercise_id,
+          order_index,
+          sets,
+          reps,
+          rest_seconds,
+          notes
+        }))
+      })
+      
+      toast({
+        title: "Sucesso!",
+        description: "Treino criado com sucesso"
+      })
+      
+      router.push("/dashboard/trainer/workouts")
+    } catch (error) {
+      toast({
+        title: "Erro",
+        description: "Erro ao criar treino",
+        variant: "destructive"
+      })
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-3xl font-black tracking-tight">Criar Novo Treino</h2>
-          <p className="text-muted-foreground">Monte um treino personalizado para seus alunos</p>
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/dashboard/trainer/workouts">
+              <ArrowLeft className="h-5 w-5" />
+            </Link>
+          </Button>
+          <div>
+            <h2 className="text-3xl font-black">Criar Novo Treino</h2>
+            <p className="text-muted-foreground">Monte um treino personalizado</p>
+          </div>
         </div>
-        <Button className="bg-primary hover:bg-primary/90">
+        <Button onClick={handleSave} disabled={loading} className="bg-primary">
           <Save className="h-4 w-4 mr-2" />
           Salvar Treino
         </Button>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm lg:col-span-1">
-          <CardHeader>
-            <CardTitle>Informações do Treino</CardTitle>
-            <CardDescription>Defina os detalhes básicos</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="workout-name">Nome do Treino</Label>
-              <Input
-                id="workout-name"
-                placeholder="Ex: Treino A - Peito e Tríceps"
-                value={workoutName}
-                onChange={(e) => setWorkoutName(e.target.value)}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="workout-category">Categoria</Label>
-              <Select value={workoutCategory} onValueChange={setWorkoutCategory}>
-                <SelectTrigger id="workout-category">
-                  <SelectValue placeholder="Selecione" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="hipertrofia">Hipertrofia</SelectItem>
-                  <SelectItem value="forca">Força</SelectItem>
-                  <SelectItem value="cardio">Cardio</SelectItem>
-                  <SelectItem value="funcional">Funcional</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="workout-description">Descrição</Label>
-              <Textarea
-                id="workout-description"
-                placeholder="Descreva o objetivo do treino..."
-                rows={4}
-                value={workoutDescription}
-                onChange={(e) => setWorkoutDescription(e.target.value)}
-              />
-            </div>
-
-            <div className="pt-4 border-t border-border/50">
+        <div className="lg:col-span-2 space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Informações Básicas</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
               <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Total de Exercícios</span>
-                  <span className="font-bold">{selectedExercises.length}</span>
+                <Label htmlFor="name">Nome do Treino *</Label>
+                <Input
+                  id="name"
+                  placeholder="Ex: Treino A - Peito e Tríceps"
+                  value={workoutData.name}
+                  onChange={(e) => setWorkoutData({ ...workoutData, name: e.target.value })}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="description">Descrição</Label>
+                <Textarea
+                  id="description"
+                  placeholder="Descreva o objetivo do treino..."
+                  value={workoutData.description}
+                  onChange={(e) => setWorkoutData({ ...workoutData, description: e.target.value })}
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-4">
+                <div className="space-y-2">
+                  <Label>Tipo</Label>
+                  <Select value={workoutData.workout_type} onValueChange={(v) => setWorkoutData({ ...workoutData, workout_type: v })}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="hipertrofia">Hipertrofia</SelectItem>
+                      <SelectItem value="forca">Força</SelectItem>
+                      <SelectItem value="cardio">Cardio</SelectItem>
+                      <SelectItem value="funcional">Funcional</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Duração Estimada</span>
-                  <span className="font-bold">
-                    {selectedExercises.length * 8}-{selectedExercises.length * 10} min
-                  </span>
+
+                <div className="space-y-2">
+                  <Label>Dificuldade</Label>
+                  <Select value={workoutData.difficulty} onValueChange={(v) => setWorkoutData({ ...workoutData, difficulty: v })}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="iniciante">Iniciante</SelectItem>
+                      <SelectItem value="intermediario">Intermediário</SelectItem>
+                      <SelectItem value="avancado">Avançado</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Duração (min)</Label>
+                  <Input
+                    type="number"
+                    value={workoutData.estimated_duration_minutes}
+                    onChange={(e) => setWorkoutData({ ...workoutData, estimated_duration_minutes: parseInt(e.target.value) })}
+                  />
                 </div>
               </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
 
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm lg:col-span-2">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle>Exercícios do Treino</CardTitle>
-                <CardDescription>Adicione e organize os exercícios</CardDescription>
-              </div>
-              <Dialog open={isAddExerciseOpen} onOpenChange={setIsAddExerciseOpen}>
-                <DialogTrigger asChild>
-                  <Button className="bg-primary hover:bg-primary/90">
-                    <Plus className="h-4 w-4 mr-2" />
-                    Adicionar Exercício
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="max-w-3xl">
-                  <DialogHeader>
-                    <DialogTitle>Selecionar Exercício</DialogTitle>
-                    <DialogDescription>Escolha um exercício da biblioteca</DialogDescription>
-                  </DialogHeader>
-                  <div className="space-y-4">
-                    <div className="relative">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        placeholder="Buscar exercícios..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-10"
-                      />
-                    </div>
-                    <ScrollArea className="h-[400px]">
-                      <div className="grid gap-3 pr-4">
-                        {filteredExercises.map((exercise) => (
-                          <button
-                            key={exercise.id}
-                            onClick={() => addExercise(exercise.id)}
-                            className="flex items-center gap-4 p-4 rounded-lg border border-border/50 bg-card/50 hover:border-primary/50 hover:bg-muted/50 transition-all text-left"
-                          >
-                            <div className="w-20 h-20 rounded-lg overflow-hidden bg-muted flex-shrink-0">
-                              <img
-                                src={exercise.imageUrl || "/placeholder.svg"}
-                                alt={exercise.name}
-                                className="w-full h-full object-cover"
-                              />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <h3 className="font-semibold mb-1">{exercise.name}</h3>
-                              <p className="text-sm text-muted-foreground line-clamp-1">{exercise.description}</p>
-                              <div className="flex gap-2 mt-2">
-                                <Badge variant="outline" className="text-xs">
-                                  {exercise.category}
-                                </Badge>
-                                <Badge variant="outline" className="text-xs">
-                                  {exercise.difficulty}
-                                </Badge>
-                              </div>
-                            </div>
-                          </button>
-                        ))}
-                      </div>
-                    </ScrollArea>
-                  </div>
-                </DialogContent>
-              </Dialog>
-            </div>
-          </CardHeader>
-          <CardContent>
-            {selectedExercises.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <Plus className="h-12 w-12 text-muted-foreground mb-4" />
-                <p className="text-lg font-semibold mb-2">Nenhum exercício adicionado</p>
-                <p className="text-sm text-muted-foreground">Clique em "Adicionar Exercício" para começar</p>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {selectedExercises.map((workoutEx, index) => {
-                  const exercise = getExerciseDetails(workoutEx.exerciseId)
-                  if (!exercise) return null
+          <Card>
+            <CardHeader>
+              <CardTitle>Exercícios ({exercises.length})</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ExerciseListBuilder
+                exercises={exercises}
+                onUpdate={handleUpdateExercise}
+                onRemove={handleRemoveExercise}
+              />
+            </CardContent>
+          </Card>
+        </div>
 
-                  return (
-                    <Card key={index} className="border-border/50 bg-muted/30">
-                      <CardContent className="p-4">
-                        <div className="flex items-start gap-4">
-                          <div className="flex items-center gap-2">
-                            <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
-                            <div
-                              className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm"
-                              data-testid="exercise-order"
-                            >
-                              {index + 1}
-                            </div>
-                          </div>
-
-                          <div className="w-16 h-16 rounded-lg overflow-hidden bg-muted flex-shrink-0">
-                            <img
-                              src={exercise.imageUrl || "/placeholder.svg"}
-                              alt={exercise.name}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-
-                          <div className="flex-1 space-y-3">
-                            <div>
-                              <h3 className="font-semibold">{exercise.name}</h3>
-                              <p className="text-sm text-muted-foreground">{exercise.muscleGroups.join(", ")}</p>
-                            </div>
-
-                            <div className="grid grid-cols-3 gap-3">
-                              <div className="space-y-1">
-                                <Label htmlFor={`sets-${index}`} className="text-xs">Séries</Label>
-                                <Input
-                                  id={`sets-${index}`}
-                                  type="number"
-                                  value={workoutEx.sets}
-                                  onChange={(e) => updateExercise(index, "sets", Number.parseInt(e.target.value))}
-                                  className="h-8"
-                                />
-                              </div>
-                              <div className="space-y-1">
-                                <Label htmlFor={`reps-${index}`} className="text-xs">Repetições</Label>
-                                <Input
-                                  id={`reps-${index}`}
-                                  value={workoutEx.reps}
-                                  onChange={(e) => updateExercise(index, "reps", e.target.value)}
-                                  placeholder="10-12"
-                                  className="h-8"
-                                />
-                              </div>
-                              <div className="space-y-1">
-                                <Label htmlFor={`rest-${index}`} className="text-xs">Descanso</Label>
-                                <Input
-                                  id={`rest-${index}`}
-                                  value={workoutEx.rest}
-                                  onChange={(e) => updateExercise(index, "rest", e.target.value)}
-                                  placeholder="60s"
-                                  className="h-8"
-                                />
-                              </div>
-                            </div>
-
-                            <Input
-                              placeholder="Observações (opcional)"
-                              value={workoutEx.notes || ""}
-                              onChange={(e) => updateExercise(index, "notes", e.target.value)}
-                              className="h-8 text-sm"
-                            />
-                          </div>
-
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            onClick={() => removeExercise(index)}
-                            className="text-destructive hover:text-destructive"
-                            title="Remove exercise"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  )
-                })}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        <div className="lg:col-span-1">
+          <ExerciseSelector onSelect={handleAddExercise} />
+        </div>
       </div>
     </div>
   )

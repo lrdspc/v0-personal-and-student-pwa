@@ -189,8 +189,10 @@ export default function StudentsPage() {
                 </div>
               </div>
 
-              <Button className="w-full bg-transparent" variant="outline">
-                Ver Detalhes
+              <Button className="w-full bg-transparent" variant="outline" asChild>
+                <Link href={`/dashboard/trainer/students/${student.id}`}>
+                  Ver Detalhes
+                </Link>
               </Button>
             </CardContent>
           </Card>
