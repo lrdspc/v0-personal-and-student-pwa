@@ -10,9 +10,37 @@ import { Separator } from "@/components/ui/separator"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useAuth } from "@/lib/auth"
 import { Camera, Save } from "lucide-react"
+import { useState } from "react"
+import { updateUserProfile, updatePersonalProfile } from "@/lib/actions/auth"
+import { toast } from "sonner"
 
 export default function SettingsPage() {
   const { user } = useAuth()
+  const [isLoading, setIsLoading] = useState(false)
+  const [fullName, setFullName] = useState(user?.name || "")
+  const [bio, setBio] = useState("")
+  const [phone, setPhone] = useState("")
+  const [specialization, setSpecialization] = useState("")
+  const [yearsExperience, setYearsExperience] = useState("")
+
+  const handleSaveProfile = async () => {
+    setIsLoading(true)
+    try {
+      await updateUserProfile({ full_name: fullName })
+      await updatePersonalProfile({
+        bio,
+        phone,
+        specialization,
+        years_experience: yearsExperience ? Number.parseInt(yearsExperience) : undefined,
+      })
+      toast.success("Perfil atualizado com sucesso!")
+    } catch (error) {
+      toast.error("Erro ao atualizar perfil")
+      console.error(error)
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -46,9 +74,6 @@ export default function SettingsPage() {
               <div className="flex-1">
                 <h3 className="font-bold text-lg">{user?.name}</h3>
                 <p className="text-sm text-muted-foreground">{user?.email}</p>
-                <Button variant="outline" size="sm" className="mt-2 bg-transparent">
-                  Alterar Foto
-                </Button>
               </div>
             </div>
 
@@ -57,30 +82,56 @@ export default function SettingsPage() {
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="name">Nome Completo</Label>
-                <Input id="name" defaultValue={user?.name} />
+                <Input id="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" defaultValue={user?.email} />
+                <Input id="email" type="email" value={user?.email} disabled />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="phone">Telefone</Label>
-                <Input id="phone" placeholder="(11) 98765-4321" />
+                <Input
+                  id="phone"
+                  placeholder="(11) 98765-4321"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="cref">CREF</Label>
-                <Input id="cref" placeholder="000000-G/SP" />
+                <Label htmlFor="experience">Anos de Experiência</Label>
+                <Input
+                  id="experience"
+                  type="number"
+                  value={yearsExperience}
+                  onChange={(e) => setYearsExperience(e.target.value)}
+                />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="bio">Biografia</Label>
-              <Textarea id="bio" placeholder="Conte um pouco sobre sua experiência e especialidades..." rows={4} />
+              <Label htmlFor="specialization">Especialização</Label>
+              <Input
+                id="specialization"
+                placeholder="Ex: Musculação, Funcional, Crossfit"
+                value={specialization}
+                onChange={(e) => setSpecialization(e.target.value)}
+              />
             </div>
 
-            <Button className="bg-primary hover:bg-primary/90">
+            <div className="space-y-2">
+              <Label htmlFor="bio">Biografia</Label>
+              <Textarea
+                id="bio"
+                placeholder="Conte um pouco sobre sua experiência e especialidades..."
+                rows={4}
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+              />
+            </div>
+
+            <Button className="bg-primary hover:bg-primary/90" onClick={handleSaveProfile} disabled={isLoading}>
               <Save className="h-4 w-4 mr-2" />
-              Salvar Alterações
+              {isLoading ? "Salvando..." : "Salvar Alterações"}
             </Button>
           </CardContent>
         </Card>
