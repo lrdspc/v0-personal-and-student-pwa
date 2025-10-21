@@ -46,7 +46,10 @@ export default function WorkoutBuilderPage() {
   }
 
   const removeExercise = (index: number) => {
-    setSelectedExercises(selectedExercises.filter((_, i) => i !== index))
+    const updatedExercises = selectedExercises
+      .filter((_, i) => i !== index)
+      .map((exercise, i) => ({ ...exercise, order: i }))
+    setSelectedExercises(updatedExercises)
   }
 
   const updateExercise = (index: number, field: keyof WorkoutExercise, value: string | number) => {
@@ -216,7 +219,10 @@ export default function WorkoutBuilderPage() {
                         <div className="flex items-start gap-4">
                           <div className="flex items-center gap-2">
                             <GripVertical className="h-5 w-5 text-muted-foreground cursor-move" />
-                            <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm">
+                            <div
+                              className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm"
+                              data-testid="exercise-order"
+                            >
                               {index + 1}
                             </div>
                           </div>
@@ -278,6 +284,7 @@ export default function WorkoutBuilderPage() {
                             variant="ghost"
                             onClick={() => removeExercise(index)}
                             className="text-destructive hover:text-destructive"
+                            title="Remove exercise"
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
